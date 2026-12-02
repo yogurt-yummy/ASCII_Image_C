@@ -130,22 +130,25 @@ int show_images(void)
     }
     printw("Number of images = %d .\n", image_counter);
 
-    printw("||========================================================================================||\n");
-    printw("||                                   Choose one Image                                     ||\n");
-    printw("||========================================================================================||\n");
-
     while (user_key != 27)
     {
         clear();
+
+        printw("||========================================================================================||\n");
+        printw("||                                   Choose one Image                                     ||\n");
+        printw("||========================================================================================||\n");
+
+        printw("\n");
+
         for (int i = 0; i < image_counter; i++)
         {
             if (selected_image == i)
             {
-                printw(" >%s\n", image_names[i]);
+                printw(" >%d. %s\n",i+1, image_names[i]);
             }
             else
             {
-                printw("%s\n", image_names[i]);
+                printw("%d. %s\n",i+1, image_names[i]);
             }
         }
         refresh();
@@ -166,7 +169,7 @@ int show_images(void)
                 selected_image = (image_counter - 1);
             }
         }
-        if (user_key == KEY_ENTER)
+        if ((user_key == KEY_ENTER) || (user_key == 10) || (user_key == '\n')) // KEY_ENTER didnt worked for me as I learnt thats why I am using the ASCII value instead
         {
             break;
         }
@@ -200,63 +203,6 @@ int greet_03(void)
 
     return user_key;
 }
-
-// I am making the below function to make a choose image sort of screen. My plan is to show a list of images on the screen which user can navigate and choose using the arrow key.
-// int choose_image(void)
-// {
-
-//     int user_choosen_image_number;
-
-//     initscr();
-
-//     clear();
-
-//     printw("Choose any image from the directory : \n");
-
-//         printw("Choose any images :\n");
-
-//     // First we open the directory
-//     DIR *directory = opendir("./Images");
-
-//     // Then we check if the directory is successfully opened or not
-//     if (directory == NULL)
-//     {
-//         printw("Error opening directory.\n");
-//         return 1;
-//     }
-//     else
-//     {
-//         printw("Opened Directory Successfully.\n");
-//     }
-
-//     // dirent is a pre-made structure provided by the dirent library
-//     struct dirent *entries;
-//     int i = 0;
-
-//     // Now we put the values in entries from the directory
-//     while ((entries = readdir(directory)) != NULL)
-//     {                                                      // It checks the directory untill it reaches end (readdir returns NULL when it reaches the end)
-//         char *extension = strrchr((entries->d_name), '.'); // strrchr here search the last . and stores it in extension variable
-//         if ((strcmp(extension, ".jpg") == 0) || (strcmp(extension, ".jpeg") == 0) || (strcmp(extension, ".png") == 0) || (strcmp(extension, ".tga") == 0) || (strcmp(extension, ".bmp") == 0) || (strcmp(extension, ".psd") == 0) || (strcmp(extension, ".gif") == 0) || (strcmp(extension, ".hdr") == 0) || (strcmp(extension, ".pic") == 0) || (strcmp(extension, ".ppm") == 0) || (strcmp(extension, ".pgm") == 0))
-//         {
-//             strcpy(image_names[i], entries->d_name); // If the file has image extension, we store it in another variable
-//             image_counter++;                         // I am just counting the image , it will come handy later while printing them
-//             i++;
-//         }
-//     }
-//     printw("Number of images = %d .\n", image_counter);
-
-//     show_images(image_names, image_counter);
-
-//     printw("\n");
-
-//     printw("Press BACKSPACE to go back...\n");
-//     printw("Press ENTER to continue...");
-
-//     endwin();
-
-//     return user_choosen_image_number;
-// }
 
 // I am making this function to check the validity of the image choosen by the user
 int check_image_validity(unsigned char *image)
@@ -320,7 +266,9 @@ int main()
 
     const char ascii_symbols[] = " .:-=+*#%&"; // These are the symbols in sequence , which we will be ploting , by using the brightness value
 
-    while (1)
+    int while_loop_running = 1; // I had to make this function in order to exit the while loop below when its job is done .
+
+    while (while_loop_running == 1)
     {
         switch (current_function)
         {
@@ -371,7 +319,9 @@ int main()
 
             if (user_key_returned == 10)
             {
-                show_images();
+                int selected_image_index = show_images();
+                while_loop_running = 0;
+                break;
             }
             else if (user_key_returned == 127)
             {
