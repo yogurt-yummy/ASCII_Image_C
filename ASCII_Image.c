@@ -145,11 +145,11 @@ int show_images(char selected_image_name[])
         {
             if (selected_image == i)
             {
-                printw(" >%d. %s\n",i+1, image_names[i]);
+                printw(" >%d. %s\n", i + 1, image_names[i]);
             }
             else
             {
-                printw("%d. %s\n",i+1, image_names[i]);
+                printw("%d. %s\n", i + 1, image_names[i]);
             }
         }
         refresh();
@@ -172,6 +172,7 @@ int show_images(char selected_image_name[])
         }
         if ((user_key == KEY_ENTER) || (user_key == 10) || (user_key == '\n')) // KEY_ENTER didnt worked for me as I learnt thats why I am using the ASCII value instead
         {
+            strcpy(selected_image_name, image_names[selected_image]);
             break;
         }
     }
@@ -266,6 +267,7 @@ int main()
     int user_key_returned;
     int current_function = 1;
     int selected_image_index = -1; // Here i am using the invalid index so that incase if this value goes to the the conversion function , the wrong image doesnt gets made
+    char image_path[150];
 
     const char ascii_symbols[] = " .:-=+*#%&"; // These are the symbols in sequence , which we will be ploting , by using the brightness value
 
@@ -323,6 +325,7 @@ int main()
             if (user_key_returned == 10)
             {
                 selected_image_index = show_images(image_name);
+                snprintf(image_path, sizeof(image_path), "./Images/%s", image_name);
                 while_loop_running = 0;
                 break;
             }
@@ -339,7 +342,7 @@ int main()
         }
     }
 
-    unsigned char *image = stbi_load(image_name, &original_width, &original_height, &original_channel, required_channel); // stbi_load is a function provided by stb_image header file . Also i m trying to match the syntax with similar sort of varible name so that i could memoize it
+    unsigned char *image = stbi_load(image_path, &original_width,&original_height, &original_channel,required_channel); // stbi_load is a function provided by stb_image header file . Also i m trying to match the syntax with similar sort of varible name so that i could memoize it
 
     // Now we check if the image is actually loaded or not
     // If the image is not loaded for some reason , then stbi_load function will return NULL
