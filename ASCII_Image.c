@@ -13,7 +13,7 @@ int greet_03(void);                                                       // I a
 int check_image_validity(unsigned char *);                                // I am declaring this function for check if the image exist or not , or if its valid type or not
 void per_pixel_mapping(int, int, int, unsigned char *, const char arr[]); // I am declaring this function for converting image to ascii using certain method of conversion called per_pixel_mapping
 // int choose_image(void);                                                   // I am declaring this function to make a choose image sort of screen
-int show_images(void); // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
+int show_images(char[]); // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
 
 // The below is function definition . Here I write the actual code of the function , like what it does and stuff
 int calculate_brightness(int red_value, int green_value, int blue_value)
@@ -81,12 +81,12 @@ int greet_02(void)
 
 // A function to show and choose the image
 
-int show_images(void)
+int show_images(char selected_image_name[])
 {
     initscr();
     keypad(stdscr, TRUE); // I leanrt that this is required in order to enable the readings of arrow keys which we will be using later on
     int selected_image = 0;
-    int user_key = 0001; // I am writing just a random number here , As soon as the user press any key , it will be changed , so not a big issue keeping it 0001 ig
+    int user_key = -1; // I am writing just a random number here , As soon as the user press any key , it will be changed , so not a big issue keeping it 0001 ig
 
     int user_choosen_image_number;
 
@@ -122,7 +122,7 @@ int show_images(void)
     while ((entries = readdir(directory)) != NULL)
     {                                                      // It checks the directory untill it reaches end (readdir returns NULL when it reaches the end)
         char *extension = strrchr((entries->d_name), '.'); // strrchr here search the last . and stores it in extension variable
-        if ((extension != NULL) && (strcmp(extension, ".jpg") == 0) || (strcmp(extension, ".jpeg") == 0) || (strcmp(extension, ".png") == 0) || (strcmp(extension, ".tga") == 0) || (strcmp(extension, ".bmp") == 0) || (strcmp(extension, ".psd") == 0) || (strcmp(extension, ".gif") == 0) || (strcmp(extension, ".hdr") == 0) || (strcmp(extension, ".pic") == 0) || (strcmp(extension, ".ppm") == 0) || (strcmp(extension, ".pgm") == 0))
+        if ((extension != NULL) && ((strcmp(extension, ".jpg") == 0) || (strcmp(extension, ".jpeg") == 0) || (strcmp(extension, ".png") == 0) || (strcmp(extension, ".tga") == 0) || (strcmp(extension, ".bmp") == 0) || (strcmp(extension, ".psd") == 0) || (strcmp(extension, ".gif") == 0) || (strcmp(extension, ".hdr") == 0) || (strcmp(extension, ".pic") == 0) || (strcmp(extension, ".ppm") == 0) || (strcmp(extension, ".pgm") == 0)))
         {
             strcpy(image_names[i], entries->d_name); // If the file has image extension, we store it in another variable
             image_counter++;                         // I am just counting the image , it will come handy later while printing them
@@ -175,6 +175,7 @@ int show_images(void)
             break;
         }
     }
+    strcpy(selected_image_name, image_names[selected_image]);
     closedir(directory); // just closing the directory we opened earlier
     endwin();
     return selected_image;
@@ -257,7 +258,7 @@ void per_pixel_mapping(int original_height, int original_width, int required_cha
 
 int main()
 {
-    char image_name[] = "image.jpeg";
+    char image_name[100]; // A varibale for storing the name of the image
     int original_width;
     int original_height;
     int original_channel;
@@ -321,7 +322,7 @@ int main()
 
             if (user_key_returned == 10)
             {
-                selected_image_index = show_images();
+                selected_image_index = show_images(image_name);
                 while_loop_running = 0;
                 break;
             }
