@@ -106,6 +106,7 @@ int show_images(void)
     if (directory == NULL)
     {
         printw("Error opening directory.\n");
+        endwin();
         return 1;
     }
     else
@@ -121,7 +122,7 @@ int show_images(void)
     while ((entries = readdir(directory)) != NULL)
     {                                                      // It checks the directory untill it reaches end (readdir returns NULL when it reaches the end)
         char *extension = strrchr((entries->d_name), '.'); // strrchr here search the last . and stores it in extension variable
-        if ((strcmp(extension, ".jpg") == 0) || (strcmp(extension, ".jpeg") == 0) || (strcmp(extension, ".png") == 0) || (strcmp(extension, ".tga") == 0) || (strcmp(extension, ".bmp") == 0) || (strcmp(extension, ".psd") == 0) || (strcmp(extension, ".gif") == 0) || (strcmp(extension, ".hdr") == 0) || (strcmp(extension, ".pic") == 0) || (strcmp(extension, ".ppm") == 0) || (strcmp(extension, ".pgm") == 0))
+        if ((extension != NULL) && (strcmp(extension, ".jpg") == 0) || (strcmp(extension, ".jpeg") == 0) || (strcmp(extension, ".png") == 0) || (strcmp(extension, ".tga") == 0) || (strcmp(extension, ".bmp") == 0) || (strcmp(extension, ".psd") == 0) || (strcmp(extension, ".gif") == 0) || (strcmp(extension, ".hdr") == 0) || (strcmp(extension, ".pic") == 0) || (strcmp(extension, ".ppm") == 0) || (strcmp(extension, ".pgm") == 0))
         {
             strcpy(image_names[i], entries->d_name); // If the file has image extension, we store it in another variable
             image_counter++;                         // I am just counting the image , it will come handy later while printing them
@@ -174,7 +175,7 @@ int show_images(void)
             break;
         }
     }
-
+    closedir(directory); // just closing the directory we opened earlier
     endwin();
     return selected_image;
 }
@@ -263,6 +264,7 @@ int main()
     int required_channel = 3;
     int user_key_returned;
     int current_function = 1;
+    int selected_image_index = -1; // Here i am using the invalid index so that incase if this value goes to the the conversion function , the wrong image doesnt gets made
 
     const char ascii_symbols[] = " .:-=+*#%&"; // These are the symbols in sequence , which we will be ploting , by using the brightness value
 
@@ -319,7 +321,7 @@ int main()
 
             if (user_key_returned == 10)
             {
-                int selected_image_index = show_images();
+                selected_image_index = show_images();
                 while_loop_running = 0;
                 break;
             }
