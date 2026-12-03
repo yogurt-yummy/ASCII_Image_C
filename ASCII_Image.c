@@ -13,7 +13,8 @@ int greet_03(void);                                                       // I a
 int check_image_validity(unsigned char *);                                // I am declaring this function for check if the image exist or not , or if its valid type or not
 void per_pixel_mapping(int, int, int, unsigned char *, const char arr[]); // I am declaring this function for converting image to ascii using certain method of conversion called per_pixel_mapping
 // int choose_image(void);                                                   // I am declaring this function to make a choose image sort of screen
-int show_images(char[]); // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
+int show_images(char[]);                                              // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
+void pixel_skipping(int, int, int, unsigned char *, const char arr[]); // I am declearing this function for converting image to ascii art by skipping some pixels so that it already fits in the terminal without needing to zoom out
 
 // The below is function definition . Here I write the actual code of the function , like what it does and stuff
 int calculate_brightness(int red_value, int green_value, int blue_value)
@@ -227,7 +228,7 @@ int check_image_validity(unsigned char *image)
 void per_pixel_mapping(int original_height, int original_width, int required_channel, unsigned char *image, const char ascii_symbols[])
 {
 
-    // Now we calculate select the pixel position form the image
+    // Now we select the pixel position form the image
     int pixel_index;
     int original_row;
     int original_column;
@@ -252,6 +253,34 @@ void per_pixel_mapping(int original_height, int original_width, int required_cha
             // printf("Symbol_index_value = %d\n",symbol_index_value);
 
             printf("%c", ascii_symbols[symbol_index_value]);
+        }
+        printf("\n");
+    }
+}
+
+// The below function is also almost same like the upper per_pixel_mapping version but with abit poor quality as we skip some the the pixel so that the output could fit inside the terminal without needing to zoomout.
+void pixel_skipping(int original_height, int original_width, int required_channel, unsigned char *image, const char ascii_symbols[])
+{
+
+    int pixel_index;
+    int original_row;
+    int original_column;
+
+    for (original_row = 0; original_row < original_height; original_row = original_row + 5)
+    { // first i will try by skipping 4 pixels (vertically here), if it looks good then i will just let it be
+        for (original_column = 0; original_column < original_width; original_column = original_column + 5)
+        { // then i also try skiping 4 pixels (horizontally here), and again if it looks good i will just leave it
+            pixel_index = ((original_row * original_width) + original_column) * required_channel;
+
+            unsigned char red_value = image[pixel_index];
+            unsigned char green_value = image[pixel_index + 1];
+            unsigned char blue_value = image[pixel_index + 2];
+
+            int brightness_returned = calculate_brightness(red_value, green_value, blue_value);
+
+            int symbol_index_value = calculate_symbol_index(brightness_returned);
+
+            printf("%c",ascii_symbols[symbol_index_value]);
         }
         printf("\n");
     }
@@ -342,7 +371,7 @@ int main()
         }
     }
 
-    unsigned char *image = stbi_load(image_path, &original_width,&original_height, &original_channel,required_channel); // stbi_load is a function provided by stb_image header file . Also i m trying to match the syntax with similar sort of varible name so that i could memoize it
+    unsigned char *image = stbi_load(image_path, &original_width, &original_height, &original_channel, required_channel); // stbi_load is a function provided by stb_image header file . Also i m trying to match the syntax with similar sort of varible name so that i could memoize it
 
     // Now we check if the image is actually loaded or not
     // If the image is not loaded for some reason , then stbi_load function will return NULL
@@ -358,7 +387,8 @@ int main()
     else
     {
     }
-    per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
+    // per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
+    pixel_skipping(original_height,original_width,required_channel,image,ascii_symbols);
     printf("\nProgram as reached its end.\n");
     return 0;
 }
