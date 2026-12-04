@@ -266,6 +266,18 @@ void pixel_skipping(int original_height, int original_width, int required_channe
     int original_row;
     int original_column;
 
+    int terminal_height; // Now I will also learn and implement the ascii drawing by reading the terminal width and height
+    int terminal_width; // Same goes for the width 
+    
+    int user_key; // I will be using it because i need to user to press enter to close the program and if i dont use it the program would close instantly (wont even get the glimpse of the art , lol)
+
+    initscr();
+
+    // now we read one of the function provided by the ncurses to calculate the widht and height of the terminal 
+    getmaxyx(stdscr, terminal_height, terminal_width); // lemme explain this so that i could remeber it as well , as i myself am using this thing for the first time 
+    // so here actualy getmaxyx is combined form of get + max + y (height) + x (width) . I thought something like getmaxxy would also exist where we put width first in syntax but it doesnt , wise there was one . anyway , it was less scary then i expected it would be , lol
+    printw("Termainal height : %d .\n",terminal_height);
+    printw("Terminal Width : %d .\n",terminal_width);
     for (original_row = 0; original_row < original_height; original_row = original_row + 5)
     { // first i will try by skipping 4 pixels (vertically here), if it looks good then i will just let it be
         for (original_column = 0; original_column < original_width; original_column = original_column + 5)
@@ -280,9 +292,16 @@ void pixel_skipping(int original_height, int original_width, int required_channe
 
             int symbol_index_value = calculate_symbol_index(brightness_returned);
 
-            printf("%c",ascii_symbols[symbol_index_value]);
+            printw("%c",ascii_symbols[symbol_index_value]);
         }
-        printf("\n");
+        printw("\n");
+    }
+    refresh();
+    user_key = getch();
+
+    if(user_key == 10){
+        
+        endwin();
     }
 }
 
