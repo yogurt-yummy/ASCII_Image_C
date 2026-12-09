@@ -220,7 +220,6 @@ int choose_method()
 
     printw("\n");
 
-    int user_key = getch();
     while (user_key != 27)
     {
         clear();
@@ -228,7 +227,7 @@ int choose_method()
         printw("\n");
         for (int i = 0; i < 2; i++)
         {
-
+            
             if (i == user_choice)
             {
                 printw("  >%d. %s\n",i+1, methods[i]);
@@ -258,9 +257,9 @@ int choose_method()
             printw("|| that should hopefully fix it =)                                                     ||\n");
             printw("||=====================================================================================||\n");
             printw("\n\n");
-
+            
         }
-
+        
         if (user_choice == 1)
         {
             printw("\n");
@@ -295,9 +294,10 @@ int choose_method()
             }
         }
         refresh();
-
+        int user_key = getch();
+        
         user_key = getch();
-
+        
         if (user_key == 10)
         {
             endwin();
