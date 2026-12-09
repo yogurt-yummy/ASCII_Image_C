@@ -198,7 +198,11 @@ int greet_03(void)
     printw("Ok, so first you will have to choose which image you want to convert to ASCII : \n");
     printw("There will be few samples , but you can always put it inside the Images folder and compile this porgram to convert that image to ASCII art : ");
 
-    printw("\n");
+    printw("\n\n\n");
+
+    printw("Press ENTER to continue .\n");
+    printw("Press BACKSPACE to go back .\n");
+    printw("Press ESC to force exit. \n");
 
     refresh();
 
@@ -217,6 +221,7 @@ int choose_method()
 
     char methods[2][30] = {"Per-Pixel Mapping", "Pixel Skipping"};
     int user_choice = 0;
+    int user_key = -100; // random value, it will be replace anyway
 
     printw("\n");
 
@@ -294,7 +299,6 @@ int choose_method()
             }
         }
         refresh();
-        int user_key = getch();
         
         user_key = getch();
         
@@ -534,8 +538,14 @@ int main()
     else
     {
     }
-    // per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
-    pixel_skipping(original_height, original_width, required_channel, image, ascii_symbols);
+    // Now we use certain method as per the user choice
+    if(selected_method == 0){
+        per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
+
+    }else if(selected_method == 1){
+
+        pixel_skipping(original_height, original_width, required_channel, image, ascii_symbols);
+    }
     printf("\nProgram as reached its end.\n");
     return 0;
 }
