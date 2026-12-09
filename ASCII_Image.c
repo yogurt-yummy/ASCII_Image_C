@@ -213,6 +213,7 @@ int greet_03(void)
 int choose_method()
 {
     initscr();
+    keypad(stdscr, true);
 
     char methods[2][30] = {"Per-Pixel Mapping", "Pixel Skipping"};
     int user_choice = 0;
@@ -230,23 +231,64 @@ int choose_method()
             if (i == user_choice)
             {
                 printw(" >%s\n", methods[i]);
+
+                if (user_choice == 0)
+                {
+                    printw("\n");
+                    printw("||=====================================================================================||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("|| NOTE : Per-Pixel Mapping is highly detailed but requires you to zoom out after      ||\n");
+                    printw("|| conversion and the reason is that it reads each and every pixels one by one and     ||\n");
+                    printw("|| all the pixels are assigned an ASCII character but in reality the ASCII characters  ||\n");
+                    printw("|| are wayyyy bigger then a single tiny pixel, thats why the dimenstions of the ASCII  ||\n");
+                    printw("|| are bigger then the actuall image size and thats why it might require zooming out.  ||\n");
+                    printw("|| I wonder anyone would read this nerdy note ,lol.)                                   ||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("||=====================================================================================||\n");
+                    printw("\n\n");
+                    printw("||=====================================================================================||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("||  How to Zoom out on terminal ? (just in case you dont know)                         ||\n");
+                    printw("||  => Press Ctrl (in keyboard) + Scrol down (in mouse)                                ||\n");
+                    printw("||  OR                                                                                 ||\n");
+                    printw("||  => Press Ctrl + (Minus sign (-) or Plus sign (+)                                   ||\n");
+                    printw("||  Incase - or + sign doent work you can try holding shift key as well                ||\n");
+                    printw("||  that should hopefully fix it =)                                                    ||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("||=====================================================================================||\n");
+                }
+
+                if (user_choice == 1)
+                {
+                    printw("\n");
+                    printw("||=====================================================================================||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("|| NOTE : Some of the pixels in Pixel Skipping mehtod are skipped to fit the image and ||\n");
+                    printw("|| thats why the detailing might not be as good as Per-Pixel Mapping method, thought   ||\n");
+                    printw("|| that method has it own pian , lol >.<                                               ||\n");
+                    printw("||                                                                                     ||\n");
+                    printw("||=====================================================================================||\n");
+                }
             }
             else
             {
                 printw("%s\n", methods[i]);
             }
         }
-        if((user_key == KEY_UP) && (user_choice == 0)){
+        if ((user_key == KEY_UP) && (user_choice == 0))
+        {
             user_choice = 1;
         }
-        if((user_key == KEY_DOWN) && (user_choice == 1)){
+        if ((user_key == KEY_DOWN) && (user_choice == 1))
+        {
             user_choice = 0;
         }
         if (user_key == KEY_DOWN)
         {
             user_choice++;
         }
-        if(user_key == KEY_UP){
+        if (user_key == KEY_UP)
+        {
             user_choice--;
         }
     }
@@ -446,6 +488,9 @@ int main()
         }
         case 4:
         {
+            user_key_returned = choose_method();
+
+            
         }
         }
     }
