@@ -218,14 +218,15 @@ int choose_method()
     char methods[2][30] = {"Per-Pixel Mapping", "Pixel Skipping"};
     int user_choice = 0;
 
-    printw("Choose one of the following method for conversion : \n");
-
+    
     printw("\n");
-
+    
     int user_key = getch();
     while (user_key != 27)
     {
+        clear();
         for (int i = 0; i < 2; i++)
+        printw("Choose one of the following method for conversion : \n");
         {
 
             if (i == user_choice)
@@ -275,24 +276,33 @@ int choose_method()
                 printw("%s\n", methods[i]);
             }
         }
-        if ((user_key == KEY_UP) && (user_choice == 0))
-        {
-            user_choice = 1;
-        }
-        if ((user_key == KEY_DOWN) && (user_choice == 1))
-        {
-            user_choice = 0;
-        }
         if (user_key == KEY_DOWN)
         {
-            user_choice++;
+            if(user_choice == 1){
+                user_choice = 0;
+            }else{
+                user_choice++;
+            }
         }
         if (user_key == KEY_UP)
         {
-            user_choice--;
+            if(user_choice == 0){
+                user_choice = 1;
+            }else{
+                user_choice--;
+            }
+        }
+        refresh();
+
+        user_key = getch();
+
+        if(user_key == 10){
+            endwin();
+            return user_choice;
         }
     }
-    return user_choice; // just return the method user selected
+    endwin();
+    return -1; // just return the method user selected
 }
 // I am making this function to check the validity of the image choosen by the user
 int check_image_validity(unsigned char *image)
@@ -414,6 +424,7 @@ int main()
     int user_key_returned;
     int current_function = 1;
     int selected_image_index = -1; // Here i am using the invalid index so that incase if this value goes to the the conversion function , the wrong image doesnt gets made
+    int selected_method = -1;
     char image_path[150];
 
     const char ascii_symbols[] = " .:-=+*#%&"; // These are the symbols in sequence , which we will be ploting , by using the brightness value
@@ -473,7 +484,7 @@ int main()
             {
                 selected_image_index = show_images(image_name);
                 snprintf(image_path, sizeof(image_path), "./Images/%s", image_name);
-                while_loop_running = 0;
+                current_function++;
                 break;
             }
             else if (user_key_returned == 127)
@@ -490,6 +501,14 @@ int main()
         {
             user_key_returned = choose_method();
 
+            if(user_key_returned == -1){
+                current_function--;
+            }
+            else{
+                selected_method = user_key_returned;
+                while_loop_running = 0;
+            }
+            break;
             
         }
         }
