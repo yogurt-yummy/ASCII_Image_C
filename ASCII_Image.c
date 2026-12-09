@@ -13,7 +13,7 @@ int greet_03(void);                                                       // I a
 int check_image_validity(unsigned char *);                                // I am declaring this function for check if the image exist or not , or if its valid type or not
 void per_pixel_mapping(int, int, int, unsigned char *, const char arr[]); // I am declaring this function for converting image to ascii using certain method of conversion called per_pixel_mapping
 // int choose_image(void);                                                   // I am declaring this function to make a choose image sort of screen
-int show_images(char[]);                                              // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
+int show_images(char[]);                                               // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
 void pixel_skipping(int, int, int, unsigned char *, const char arr[]); // I am declearing this function for converting image to ascii art by skipping some pixels so that it already fits in the terminal without needing to zoom out
 
 // The below is function definition . Here I write the actual code of the function , like what it does and stuff
@@ -267,20 +267,27 @@ void pixel_skipping(int original_height, int original_width, int required_channe
     int original_column;
 
     int terminal_height; // Now I will also learn and implement the ascii drawing by reading the terminal width and height
-    int terminal_width; // Same goes for the width 
-    
+    int terminal_width;  // Same goes for the width
+
     int user_key; // I will be using it because i need to user to press enter to close the program and if i dont use it the program would close instantly (wont even get the glimpse of the art , lol)
 
     initscr();
 
-    // now we read one of the function provided by the ncurses to calculate the widht and height of the terminal 
-    getmaxyx(stdscr, terminal_height, terminal_width); // lemme explain this so that i could remeber it as well , as i myself am using this thing for the first time 
+    // now we read one of the function provided by the ncurses to calculate the widht and height of the terminal
+    getmaxyx(stdscr, terminal_height, terminal_width); // lemme explain this so that i could remeber it as well , as i myself am using this thing for the first time
     // so here actualy getmaxyx is combined form of get + max + y (height) + x (width) . I thought something like getmaxxy would also exist where we put width first in syntax but it doesnt , wise there was one . anyway , it was less scary then i expected it would be , lol
-    printw("Termainal height : %d .\n",terminal_height);
-    printw("Terminal Width : %d .\n",terminal_width);
-    for (original_row = 0; original_row < original_height; original_row = original_row + 5)
+    // printw("Termainal height : %d .\n",terminal_height);
+    // printw("Terminal Width : %d .\n",terminal_width);
+
+    int width_to_skip = (original_width + terminal_width - 1) / terminal_width; // This is the formula we use to determine how many pixels to skip in the width
+    int height_to_skip = (original_height + terminal_height - 1) / terminal_height; // This is the formula we use to determine how many pixels to skip , this time this one is for height obviously
+
+
+    clear();
+
+    for (original_row = 0; original_row < original_height; original_row = original_row + height_to_skip)
     { // first i will try by skipping 4 pixels (vertically here), if it looks good then i will just let it be
-        for (original_column = 0; original_column < original_width; original_column = original_column + 5)
+        for (original_column = 0; original_column < original_width; original_column = original_column + (width_to_skip * 1.7))
         { // then i also try skiping 4 pixels (horizontally here), and again if it looks good i will just leave it
             pixel_index = ((original_row * original_width) + original_column) * required_channel;
 
@@ -292,17 +299,24 @@ void pixel_skipping(int original_height, int original_width, int required_channe
 
             int symbol_index_value = calculate_symbol_index(brightness_returned);
 
-            printw("%c",ascii_symbols[symbol_index_value]);
+            printw("%c", ascii_symbols[symbol_index_value]);
         }
         printw("\n");
     }
     refresh();
-    user_key = getch();
 
-    if(user_key == 10){
-        
-        endwin();
+    printw("Press Enter to close the program.\n");
+
+    while (1)
+    {
+        user_key = getch();
+        if (user_key == 10)
+        {
+            break;
+        }
     }
+
+    endwin();
 }
 
 int main()
@@ -407,7 +421,7 @@ int main()
     {
     }
     // per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
-    pixel_skipping(original_height,original_width,required_channel,image,ascii_symbols);
+    pixel_skipping(original_height, original_width, required_channel, image, ascii_symbols);
     printf("\nProgram as reached its end.\n");
     return 0;
 }
