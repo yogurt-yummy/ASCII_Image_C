@@ -276,6 +276,9 @@ int choose_method()
             printw("||                                                                                     ||\n");
             printw("||=====================================================================================||\n");
         }
+        refresh();
+        user_key = getch();
+
         if (user_key == KEY_DOWN)
         {
             if (user_choice == 1)
@@ -300,9 +303,8 @@ int choose_method()
         }
         refresh();
         
-        user_key = getch();
         
-        if (user_key == 10)
+        if ((user_key == 10) || (user_key == KEY_ENTER) || (user_key == '\n'))
         {
             endwin();
             return user_choice;
