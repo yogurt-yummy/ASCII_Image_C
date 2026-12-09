@@ -39,7 +39,7 @@ int greet_01(void)
 
     clear();
 
-    printw("Hello!\n"); // This is abit annoying but the ncurses library uses printw function instead of printf , I tried using initilizing and endinf the its use only in getch , but the terminal output was getting abit weird and was recommended to use it this way.
+    printw("\nHello!\n\n\n\n"); // This is abit annoying but the ncurses library uses printw function instead of printf , I tried using initilizing and endinf the its use only in getch , but the terminal output was getting abit weird and was recommended to use it this way.
     printw("\n");
     printw("Press ESC to exit the program.\n");
     printw("Press ENTER to continue...");
@@ -67,8 +67,9 @@ int greet_02(void)
 
     clear();
 
-    printw("I will tell you how to use this Image to ASCII converter. Ready ?\n\n");
+    printw("\nI will tell you how to use this Image to ASCII ART converter. Ready ?\n\n\n\n");
 
+    printw("\n");
     printw("Press BACKSPACE to go back...\n");
     printw("Press ENTER to continue...");
 
@@ -97,7 +98,7 @@ int show_images(char selected_image_name[])
 
     clear();
 
-    printw("Choose any image from the directory : \n");
+    printw("\nChoose any image from the directory : \n");
 
     printw("Choose any images :\n");
 
@@ -131,12 +132,13 @@ int show_images(char selected_image_name[])
             i++;
         }
     }
-    printw("Number of images = %d .\n", image_counter);
+    printw("Number of images found = %d .\n", image_counter);
 
     while (user_key != 27)
     {
         clear();
 
+        printw("\n");
         printw("||========================================================================================||\n");
         printw("||                                   Choose one Image                                     ||\n");
         printw("||========================================================================================||\n");
@@ -195,10 +197,10 @@ int greet_03(void)
 
     clear();
 
-    printw("Ok, so first you will have to choose which image you want to convert to ASCII : \n");
-    printw("There will be few samples , but you can always put it inside the Images folder and compile this porgram to convert that image to ASCII art : ");
+    printw("\nOk, so first you will have to choose which image you want to convert to ASCII ART . \n");
+    printw("There will be few samples , but you can always put more images inside the Images folder and compile this porgram to convert that image to ASCII Art. In the next page you will be asked to choose one image. ");
 
-    printw("\n\n\n");
+    printw("\n\n\n\n\n");
 
     printw("Press ENTER to continue .\n");
     printw("Press BACKSPACE to go back .\n");
@@ -228,18 +230,18 @@ int choose_method()
     while (user_key != 27)
     {
         clear();
-        printw("Choose one of the following method for conversion : \n");
+        printw("\nChoose one of the following method for conversion : \n");
         printw("\n");
         for (int i = 0; i < 2; i++)
         {
-            
+
             if (i == user_choice)
             {
-                printw("  >%d. %s\n",i+1, methods[i]);
+                printw("  >%d. %s\n", i + 1, methods[i]);
             }
             else
             {
-                printw(" %d. %s\n",i+1, methods[i]);
+                printw(" %d. %s\n", i + 1, methods[i]);
             }
         }
         if (user_choice == 0)
@@ -262,17 +264,16 @@ int choose_method()
             printw("|| that should hopefully fix it =)                                                     ||\n");
             printw("||=====================================================================================||\n");
             printw("\n\n");
-            
         }
-        
+
         if (user_choice == 1)
         {
             printw("\n");
             printw("||=====================================================================================||\n");
             printw("||                                                                                     ||\n");
-            printw("|| NOTE : Some of the pixels in Pixel Skipping mehtod are skipped to fit the image and ||\n");
-            printw("|| thats why the detailing might not be as good as Per-Pixel Mapping method, thought   ||\n");
-            printw("|| that method has it own pian , lol >.<                                               ||\n");
+            printw("|| NOTE : Some of the pixels in Pixel Skipping mehtod are skipped to fit the terminal  ||\n");
+            printw("|| and thats why the detailing might not be as good as Per-Pixel Mapping method,       ||\n");
+            printw("|| thought that method has it own pian , lol >.<                                       ||\n");
             printw("||                                                                                     ||\n");
             printw("||=====================================================================================||\n");
         }
@@ -302,8 +303,7 @@ int choose_method()
             }
         }
         refresh();
-        
-        
+
         if ((user_key == 10) || (user_key == KEY_ENTER) || (user_key == '\n'))
         {
             endwin();
@@ -361,6 +361,11 @@ void per_pixel_mapping(int original_height, int original_width, int required_cha
         }
         printf("\n");
     }
+    printf("\n\n");
+    // I am adding this small instruction here as well incase the user didnt see or read the NOTE.
+    printf("||=============================================================||\n");
+    printf("||           You may need to ZOOM OUT to see the full ART      ||\n");
+    printf("||=============================================================||\n");
 }
 
 // The below function is also almost same like the upper per_pixel_mapping version but with abit poor quality as we skip some the the pixel so that the output could fit inside the terminal without needing to zoomout.
@@ -541,13 +546,15 @@ int main()
     {
     }
     // Now we use certain method as per the user choice
-    if(selected_method == 0){
+    if (selected_method == 0)
+    {
         per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
-
-    }else if(selected_method == 1){
+    }
+    else if (selected_method == 1)
+    {
 
         pixel_skipping(original_height, original_width, required_channel, image, ascii_symbols);
     }
-    printf("\nProgram as reached its end.\n");
+    // printf("\nProgram as reached its end.\n");
     return 0;
 }
