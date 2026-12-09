@@ -15,6 +15,7 @@ void per_pixel_mapping(int, int, int, unsigned char *, const char arr[]); // I a
 // int choose_image(void);                                                   // I am declaring this function to make a choose image sort of screen
 int show_images(char[]);                                               // I am declearing this function to display all the names as the greet_03 function has become abit too big ig
 void pixel_skipping(int, int, int, unsigned char *, const char arr[]); // I am declearing this function for converting image to ascii art by skipping some pixels so that it already fits in the terminal without needing to zoom out
+int choose_method(void);                                               // I am declearing this function for letting user choose which mehtod they want to use while converting image to ASCII art
 
 // The below is function definition . Here I write the actual code of the function , like what it does and stuff
 int calculate_brightness(int red_value, int green_value, int blue_value)
@@ -208,6 +209,49 @@ int greet_03(void)
     return user_key;
 }
 
+// I am making this function to let user choose which method they want to use , actually for code readers i will tell you here in short. I am going to use to method per-pixel-mapping and pixel skipping
+int choose_method()
+{
+    initscr();
+
+    char methods[2][30] = {"Per-Pixel Mapping", "Pixel Skipping"};
+    int user_choice = 0;
+
+    printw("Choose one of the following method for conversion : \n");
+
+    printw("\n");
+
+    int user_key = getch();
+    while (user_key != 27)
+    {
+        for (int i = 0; i < 2; i++)
+        {
+
+            if (i == user_choice)
+            {
+                printw(" >%s\n", methods[i]);
+            }
+            else
+            {
+                printw("%s\n", methods[i]);
+            }
+        }
+        if((user_key == KEY_UP) && (user_choice == 0)){
+            user_choice = 1;
+        }
+        if((user_key == KEY_DOWN) && (user_choice == 1)){
+            user_choice = 0;
+        }
+        if (user_key == KEY_DOWN)
+        {
+            user_choice++;
+        }
+        if(user_key == KEY_UP){
+            user_choice--;
+        }
+    }
+    return user_choice; // just return the method user selected
+}
 // I am making this function to check the validity of the image choosen by the user
 int check_image_validity(unsigned char *image)
 {
@@ -279,9 +323,8 @@ void pixel_skipping(int original_height, int original_width, int required_channe
     // printw("Termainal height : %d .\n",terminal_height);
     // printw("Terminal Width : %d .\n",terminal_width);
 
-    int width_to_skip = (original_width + terminal_width - 1) / terminal_width; // This is the formula we use to determine how many pixels to skip in the width
+    int width_to_skip = (original_width + terminal_width - 1) / terminal_width;     // This is the formula we use to determine how many pixels to skip in the width
     int height_to_skip = (original_height + terminal_height - 1) / terminal_height; // This is the formula we use to determine how many pixels to skip , this time this one is for height obviously
-
 
     clear();
 
@@ -400,6 +443,9 @@ int main()
                 return 1;
             }
             break;
+        }
+        case 4:
+        {
         }
         }
     }
