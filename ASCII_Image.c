@@ -221,7 +221,7 @@ int choose_method()
     initscr();
     keypad(stdscr, true);
 
-    char methods[2][30] = {"Per-Pixel Mapping", "Pixel Skipping"};
+    char methods[2][30] = {"Pixel Skipping (Recommended)","Per-Pixel Mapping"};
     int user_choice = 0;
     int user_key = -100; // random value, it will be replace anyway
 
@@ -244,17 +244,17 @@ int choose_method()
                 printw(" %d. %s\n", i + 1, methods[i]);
             }
         }
-        if (user_choice == 0)
+        if (user_choice == 1)
         {
             printw("\n\n");
             printw("||=====================================================================================||\n");
             printw("||                                                                                     ||\n");
-            printw("|| NOTE : Per-Pixel Mapping is highly detailed but requires you to zoom out after      ||\n");
-            printw("|| conversion and the reason is that it reads each and every pixels one by one and     ||\n");
-            printw("|| all the pixels are assigned an ASCII character but in reality the ASCII characters  ||\n");
-            printw("|| are wayyyy bigger then a single tiny pixel, thats why the dimenstions of the ASCII  ||\n");
-            printw("|| are bigger then the actuall image size and thats why it might require zooming out.  ||\n");
-            printw("|| I wonder anyone would read this nerdy note ,lol.)                                   ||\n");
+            printw("|| NOTE : Per-Pixel Mapping is comparatively detailed but requires you to zoom out     ||\n");
+            printw("|| after conversion and the reason is that it reads each and every pixels one by one   ||\n");
+            printw("|| and all the pixels are assigned an ASCII character but in reality the ASCII         ||\n");
+            printw("|| characters are wayyyy bigger then a single tiny pixel, thats why the dimenstions of ||\n");
+            printw("|| the ASCII are bigger then the actuall image size and thats why it might require     ||\n");
+            printw("|| zooming out. I wonder anyone would read this nerdy note ,lol.                       ||\n");
             printw("||                                                                                     ||\n");
             printw("|| How to Zoom out on terminal ? (just in case you dont know)                          ||\n");
             printw("|| => Press Ctrl (in keyboard) + Scrol down (in mouse)                                 ||\n");
@@ -266,7 +266,7 @@ int choose_method()
             printw("\n\n");
         }
 
-        if (user_choice == 1)
+        if (user_choice == 0)
         {
             printw("\n");
             printw("||=====================================================================================||\n");
@@ -366,6 +366,7 @@ void per_pixel_mapping(int original_height, int original_width, int required_cha
     printf("||=============================================================||\n");
     printf("||           You may need to ZOOM OUT to see the full ART      ||\n");
     printf("||=============================================================||\n");
+    printf("\n");
 }
 
 // The below function is also almost same like the upper per_pixel_mapping version but with abit poor quality as we skip some the the pixel so that the output could fit inside the terminal without needing to zoomout.
@@ -546,11 +547,11 @@ int main()
     {
     }
     // Now we use certain method as per the user choice
-    if (selected_method == 0)
+    if (selected_method == 1)
     {
         per_pixel_mapping(original_height, original_width, required_channel, image, ascii_symbols);
     }
-    else if (selected_method == 1)
+    else if (selected_method == 0)
     {
 
         pixel_skipping(original_height, original_width, required_channel, image, ascii_symbols);
