@@ -20,8 +20,9 @@ cd ASCII_Image_C
 ./ASCII_Image
 ```
 
-## Sample Images
+## Sample Image
 
+<img width="1066" height="1450" alt="Screenshot From 2026-12-10 05-33-52" src="https://github.com/user-attachments/assets/5daffb76-883a-4d6b-a020-f03591b2471c" />
 
 
 Thank You , I hope you enjoy using this program and I promise to make Video to ASCII art sooon!!!
