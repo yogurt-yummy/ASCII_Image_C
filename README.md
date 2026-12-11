@@ -20,6 +20,12 @@ cd ASCII_Image_C
 ./ASCII_Image
 ```
 
+## AI DISCLOSURE
+I used AI for especially 3 things.
+1. I made Installer.sh using AI (Claude in web), though it has nothing to do with my time , and my code , it just installs the external library which is required by my program to function.
+2. I used AI to learn the syntax of the libraries with which I was not familiar .
+3. I used AI for for debugging especially the workflow , i mean as i kept adding new function i was having difficulity in understanding where the flow was going and at that time I used AI.
+
 ## Sample Image
 
 <img width="1066" height="1450" alt="Screenshot From 2026-12-10 05-33-52" src="https://github.com/user-attachments/assets/5daffb76-883a-4d6b-a020-f03591b2471c" />
